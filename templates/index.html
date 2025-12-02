@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V Reels & Image Downloader</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📥 Social Media Downloader</h1>
+            <p class="subtitle">Download reels, videos, and images from Instagram, Facebook, and YouTube</p>
+        </header>
+
+        <main>
+            <div class="download-section">
+                <div class="input-group">
+                    <input 
+                        type="url" 
+                        id="urlInput" 
+                        placeholder="Paste URL here (Instagram, Facebook, or YouTube)..."
+                        autocomplete="off"
+                    >
+                    <button id="downloadBtn" class="btn-primary">Download</button>
+                </div>
+                
+                <div class="platform-info" id="platformInfo"></div>
+            </div>
+
+            <div id="statusContainer" class="status-container hidden">
+                <div class="status-message" id="statusMessage"></div>
+                <div class="progress-bar" id="progressBar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <div id="previewContainer" class="preview-container hidden">
+                <h3>👁️ Preview</h3>
+                <div class="preview-media" id="previewMedia"></div>
+                <p id="previewTitle"></p>
+            </div>
+
+            <div id="resultContainer" class="result-container hidden">
+                <div class="result-success">
+                    <h3>✅ Download Ready!</h3>
+                    <p id="resultTitle"></p>
+                    <div class="download-options" id="downloadOptions">
+                        <div class="download-option-primary">
+                            <a id="downloadLink" class="btn-download" href="#" download>
+                                <span class="btn-icon">⬇️</span>
+                                <span>Download File</span>
+                            </a>
+                        </div>
+                        <div class="download-option-secondary">
+                            <button id="openInNewTabBtn" class="btn-secondary">
+                                <span class="btn-icon">🔗</span>
+                                <span>Open in New Tab</span>
+                            </button>
+                            <button id="copyLinkBtn" class="btn-secondary">
+                                <span class="btn-icon">📋</span>
+                                <span>Copy Link</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="result-actions">
+                        <button id="anotherBtn" class="btn-secondary">Download Another</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="errorContainer" class="error-container hidden">
+                <div class="error-message">
+                    <h3>❌ Error</h3>
+                    <p id="errorText"></p>
+                    <button id="tryAgainBtn" class="btn-secondary">Try Again</button>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h2>Supported Platforms</h2>
+                <div class="platforms">
+                    <div class="platform-card">
+                        <div class="platform-icon">📷</div>
+                        <h3>Instagram</h3>
+                        <p>Reels, Posts, Stories</p>
+                    </div>
+                    <div class="platform-card">
+                        <div class="platform-icon">👥</div>
+                        <h3>Facebook</h3>
+                        <p>Videos & Images</p>
+                    </div>
+                    <div class="platform-card">
+                        <div class="platform-icon">▶️</div>
+                        <h3>YouTube</h3>
+                        <p>Videos & Shorts</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Use responsibly and respect platform terms of service</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
+
